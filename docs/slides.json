@@ -1,0 +1,116 @@
+{
+  "cover": {
+    "title": "基于 BLIP 的视障图像字幕与语音播报系统",
+    "subtitle": "计算机视觉 + 自然语言处理 + 语音智能\n姓名 / 学号 / 组号：待填写"
+  },
+  "slides": [
+    {
+      "title": "项目背景与目标",
+      "bullets": [
+        "帮助视障人士理解图片中的人物、物体、动作与场景",
+        "输出中文描述、关键词、语音播报与批量结果",
+        "融合计算机视觉、自然语言处理和语音智能",
+        "系统是辅助工具，不替代专业导盲设备"
+      ]
+    },
+    {
+      "title": "系统总体架构",
+      "bullets": [
+        "图像输入 → BLIP 图像字幕生成",
+        "英文字幕 → OPUS-MT 简体中文翻译",
+        "中文描述 → KeyBERT 关键词 + Coqui TTS",
+        "Gradio 展示、注意力热力图、Excel 和语音 ZIP"
+      ]
+    },
+    {
+      "title": "Flickr30k 数据准备",
+      "bullets": [
+        "31,783 张图片，每图 5 条描述，共 158,915 条",
+        "自动修复唯一异常分隔行",
+        "图片级划分 25,426 / 3,178 / 3,179",
+        "随机裁剪、翻转和颜色增强"
+      ]
+    },
+    {
+      "title": "BLIP 模型设计",
+      "bullets": [
+        "Vision Transformer 提取图像 patch 表示",
+        "跨模态注意力连接视觉与文本",
+        "Transformer Decoder 自回归生成字幕",
+        "使用官方 BlipProcessor 保持预处理一致"
+      ]
+    },
+    {
+      "title": "LoRA 微调策略",
+      "bullets": [
+        "冻结视觉编码器，在 Query / Value 层注入低秩矩阵",
+        "FP16 + 梯度累积 + 梯度检查点",
+        "AdamW、余弦退火、Warmup 和 Early Stopping",
+        "搜索 rank 8/16 与三组学习率"
+      ]
+    },
+    {
+      "title": "训练过程与曲线",
+      "bullets": [
+        "记录 Train / Validation Loss 与 Token Accuracy",
+        "每轮计算 BLEU-4、ROUGE-L 和 CIDEr",
+        "保存 best / last adapter 与断点状态",
+        "提交前替换为真实训练曲线"
+      ]
+    },
+    {
+      "title": "字幕质量评价",
+      "bullets": [
+        "BLEU-1～4：n-gram 精确匹配",
+        "ROUGE-1/2/L：词语重合与最长公共子序列",
+        "METEOR：精确率、召回率和词序",
+        "CIDEr：图像字幕领域常用共识指标"
+      ]
+    },
+    {
+      "title": "三模型对比",
+      "bullets": [
+        "BLIP Base 预训练基线",
+        "Flickr30k LoRA 微调 BLIP Base",
+        "BLIP Large FP16 推理对比",
+        "展示真实指标、平均耗时与峰值显存"
+      ]
+    },
+    {
+      "title": "中文语音业务链路",
+      "bullets": [
+        "OPUS-MT 将英文字幕翻译为简体中文",
+        "Jieba + 多语言 MiniLM + KeyBERT 提取关键词",
+        "Coqui Baker 模型生成中文语音",
+        "Windows Huihui 离线回退保证演示稳定"
+      ]
+    },
+    {
+      "title": "Gradio 与扩展功能",
+      "bullets": [
+        "单图上传、摄像头、自动播报和注意力图",
+        "最多 100 图批处理，单图异常隔离",
+        "导出 Excel、英文技术详情和语音 ZIP",
+        "实验页展示数据、曲线和模型对比"
+      ]
+    },
+    {
+      "title": "局限与改进",
+      "bullets": [
+        "复杂关系、遮挡和罕见物体可能描述错误",
+        "英中翻译可能引入主体、数量或动作偏差",
+        "未来融合目标检测、OCR、量化和语音指令",
+        "邀请真实视障用户开展可用性测试"
+      ]
+    },
+    {
+      "title": "总结",
+      "bullets": [
+        "完整覆盖视觉、语言、语音和无障碍场景",
+        "实现可训练、可评估、可解释、可演示流程",
+        "LoRA 支持 8GB 消费级 GPU 复现微调",
+        "所有实验指标坚持由代码真实生成"
+      ]
+    }
+  ]
+}

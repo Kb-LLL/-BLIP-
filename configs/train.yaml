@@ -1,0 +1,42 @@
+seed: 42
+
+data:
+  captions_file: data/results.csv
+  image_dir: data/flickr30k_images
+  output_dir: outputs/data
+  train_ratio: 0.8
+  val_ratio: 0.1
+
+model:
+  name: Salesforce/blip-image-captioning-base
+  adapter_path: null
+  max_length: 40
+  num_beams: 4
+  lora_rank: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  freeze_vision: true
+  gradient_checkpointing: false
+
+training:
+  epochs: 10
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  max_grad_norm: 1.0
+  num_workers: 0
+  mixed_precision: fp16
+  patience: 2
+  monitor: val_loss
+  metric_samples: 256
+  max_train_samples: null
+  max_val_samples: null
+  output_dir: outputs/training
+  resume_from: null
+
+evaluation:
+  batch_size: 4
+  max_samples: null
+  save_predictions: true
